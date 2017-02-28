@@ -1,4 +1,4 @@
-ng-upnp2mrtg configuration
+# ng-upnp2mrtg configuration
 
 np-upnp2mrtg is configured via the command line. You need to know the type, IP address and port number of the UPnP server you are talking to. If you don't have this information yet, see Extending
 
@@ -11,7 +11,7 @@ MRTG configuration
 
 The MRTG configuration file is usually located at /etc/mrtg.cfg
 
-The parameter Target[XXX] usually holds an SNMP-OID.  This OID can be replaced by a script execution call:
+The parameter `Target[XXX]` usually holds an SNMP-OID.  This OID can be replaced by a script execution call:
 
     # external program for retrieving data
     Target[XXXXX]: `/usr/local/bin/ng-upnp2mrtg.py -t nc_premium`

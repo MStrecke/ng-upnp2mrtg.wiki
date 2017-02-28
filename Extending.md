@@ -52,7 +52,7 @@ followed by a few headers containing UPnP related information.
 Those are:
 
 * LOCATION: 
- * This URL contains the IP number and the port address of the UPnP server.  If you enter this URL into your browser you get an XML file describing various services (see below).  Even if this URL does not end in .xml, try it anyway.
+  This URL contains the IP number and the port address of the UPnP server.  If you enter this URL into your browser you get an XML file describing various services (see below).  Even if this URL does not end in .xml, try it anyway.
 * NT: the “service type”
 * NTS: ssdp:alive = unit present; ssdp:byebye = unit will cease operation shortly
 * USN:  a unique identifier for this service (needed if you want to keep track of this particular service in a caching subroutine, for example).
@@ -133,7 +133,8 @@ There will be most likely different values for LOCATION in the different SSDP pa
 
 If you use Firefox, you will get a nicely formatted XML tree.  Look for entries starting with `<serviceList>`. There may be more than one on different levels of the XML tree.
 
-Example:
+**Example:**
+
     ...
     <serviceList>
         <service>
@@ -151,7 +152,7 @@ Within a <serviceList> there are one or more <service> listed.
 * The <controlURL> is the URI needed in the query (add a backslash in front of it).
 * <SCPDURL> gets you another XML file listing the available actions. 
 
-Enter  http://<ip-address>:<port>/<value_of_SCPDURL>  into your browser.  The resulting XML file looks like this:
+Enter `http://<ip-address>:<port>/<value_of_SCPDURL>` into your browser.  The resulting XML file looks like this:
 
     <scpd>
     ...
