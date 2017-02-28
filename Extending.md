@@ -29,7 +29,7 @@ A reliable way to find the missing information is to monitor the network for SSD
 
 When using Wireshark you might want to filter the packets, showing only those originating from your router: `'ip.addr == a.b.c.d'`
 
-wireshark screenshot
+[[images/wire.png]]
 
 Be patient – it could take a few minutes for the first SSDP packets to appear.  There will be different SSDP packets which will be repeated after a while.  The content of a typical SSDP packet looks like this:
 
