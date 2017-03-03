@@ -1,6 +1,16 @@
 If you're looking at this page, you most like use a modem that ng-upnp2mrtg does not (yet) support.
 
-The following paragraphs describe the UPnP protocol(s) to an extent that will enable you to retrieve the missing information.
+_ng-upnp2mrtg_ is a replacement for [upnp2mrtg](http://www.anetzb.de/upnp2mrtg/) as the latter only covers one type of modem.
+
+The output of the utility are for lines:
+* total number of incoming bytes (integer)
+* total number of outgoing bytes (integer)
+* the uptime (a string without any special format, e.g. "X days, ##:##:## h")
+* the type of the modem (string, depends on the command line parameter `-t`)
+
+_mrtg_ will use those to generate a HTML page with the graphics.
+
+The following paragraphs describe how to obtain this information via the UPnP protocol(s) to from the router.
 
 # Discovery
 
@@ -11,12 +21,7 @@ On the most basic level you need:
 * the IP address of the modem/router, and the
 * port number on which the UPnP server is listening.
 
-Usually three values are being retrieved from the UPnP device:
-* number of bytes received
-* number of bytes sent, and
-* the uptime. 
-
-As you will see shortly, 4 short strings for each of them are all you need to get the information you want:
+As you will see shortly, four short strings for each of them are all you need to get the information you want:
 * the URI within the UPnP server,
 * the so called 'service' and a corresponding 'action',
 * and the name of the tag that holds the value in the reply from the server.
@@ -51,11 +56,10 @@ followed by a few headers containing UPnP related information.
 
 Those are:
 
-* LOCATION: 
-  This URL contains the IP number and the port address of the UPnP server.  If you enter this URL into your browser you get an XML file describing various services (see below).  Even if this URL does not end in .xml, try it anyway.
-* NT: the “service type”
-* NTS: ssdp:alive = unit present; ssdp:byebye = unit will cease operation shortly
-* USN:  a unique identifier for this service (needed if you want to keep track of this particular service in a caching subroutine, for example).
+* **LOCATION**: This URL contains the IP number and the port address of the UPnP server.  If you enter this URL into your browser you get an XML file describing various services (see below).  Even if this URL does not end in .xml, try it anyway.
+* **NT**: the “service type”
+* **NTS**: `ssdp:alive` = unit present; `ssdp:byebye` = unit will cease operation shortly
+* **USN**:  a unique identifier for this service (needed if you want to keep track of this particular service in a caching subroutine, for example).
 
 The values for NT and the information stored in the description XML files will become important later.  First, let's have a look at an actual query to see what we are looking for.
 
@@ -83,15 +87,15 @@ Here is a typical example:
 
 The interesting parts are:
 
-POST is an HTTP method followed by an URI (in this example `/WANCommonInterfaceConfigService/control` ).  This is one piece of information we need.
+**POST** is an HTTP method followed by an URI (in this example `/WANCommonInterfaceConfigService/control` ).  This is one piece of information we need.
 
-HOST: IP and port number of the UPnP server.  We just got this information from the SSDP packet.
+**HOST**: IP and port number of the UPnP server.  We just got this information from the SSDP packet.
 
-CONTENT-LENGTH: length of the body
+**CONTENT-LENGTH**: length of the body
 
-CONTENT-TYPE: character encoding of the body
+**CONTENT-TYPE**: character encoding of the body
 
-SOAPACTION: The part in front of the #-sign describes the service, the part behind an action.  More on that later.
+**SOAPACTION**: The part in front of the #-sign describes the _service_, the part behind an _action_.  More on that later.
 
 After a blank line (due to the HTTP standard) we find the message body, a SOAP request, i.e. an XML message.  Most of it is boilerplate – and the variable parts we know already from the headers.
 
@@ -147,10 +151,10 @@ If you use Firefox, you will get a nicely formatted XML tree.  Look for entries 
     ...
     </serviceList>
 
-Within a <serviceList> there are one or more <service> listed.
-* The <serviceType> is the “service” we need in the UPnP query.
-* The <controlURL> is the URI needed in the query (add a backslash in front of it).
-* <SCPDURL> gets you another XML file listing the available actions. 
+Within a `<serviceList>` there are one or more `<service>` listed.
+* The `<serviceType>` is the “service” we need in the UPnP query.
+* The `<controlURL>` is the URI needed in the query (add a backslash in front of it).
+* `<SCPDURL>` gets you another XML file listing the available actions. 
 
 Enter `http://<ip-address>:<port>/<value_of_SCPDURL>` into your browser.  The resulting XML file looks like this:
 
@@ -180,5 +184,5 @@ Most of the tags are self-explanatory. Here are the important ones:
 * `argument_name` is the name of the tag in the UPnP reply
 *  you can only query information which has the direction set to “out”.
 
-The information we are looking for is usually labelled: “GetTotalBytesReceived”“ and „NewTotalBytesReceived“.  For the uptime, look for  „NewUpTime“.
+The information we are looking for is usually labelled: “GetTotalBytesReceived” and "NewTotalBytesReceived".  For the uptime, look for "NewUpTime".
 
