@@ -12,6 +12,8 @@ _mrtg_ will use those to generate a HTML page with the graphics.
 
 The following paragraphs describe how to obtain this information via the UPnP protocol(s) to from the router.
 
+The helper utilities `scan.py` and `discover.py` 
+
 # Discovery
 
 Discovery is the process of determining how to query the UPnP server.
@@ -118,18 +120,20 @@ The UPnP server will answer in the same connection with a message like this one:
 
 The first line is a standard HTTP response code (200 means OK), followed by header lines, followed by an empty line, followed by an XML message.  Most of it is SOAP boilerplate, some of the variable parts we know from the query.  The info we seek is encapsulated in tags <tag>...</tag>, like the uptime value in `<NewUptime>...</NewUptime>`.
 
+# SSDP revisited
+
 To recap.
 
 To query a specific item of information we need (example values in brackets):
 * the IP address (192.168.0.1) and the port number (49300) of the UPnP server
-* the URI within that server (`/WANCommonInterfaceConfigService/control`)
+* the control URL within that server (`/WANCommonInterfaceConfigService/control`)
 * a service (`urn:schemas-upnp-org:service:WANCommonInterfaceConfig:1`)
 * an action for that service (`GetTotalBytesReceived`)
 * the tag in the response which holds the information we want (`NewUptime`)
 
-# SSDP revisited
 
-Now that we know what we are looking for, let's look again at the SSDP packet.  Each SSDP packet has a LOCATION header:
+
+Now that we know what we are looking for, let's look again at the SSDP packet.  Each NOTIFY SSDP packet has a LOCATION header:
 
     LOCATION: http://192.168.0.99:49000/igddesc.xml
 
